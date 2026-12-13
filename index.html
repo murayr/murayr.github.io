@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hassan Murayr builds software end to end, securely</title>
+  <meta name="description" content="Hassan Murayr is a full-stack developer in Saudi Arabia with a security background. Scroll to take his portfolio machine apart.">
+  <meta name="theme-color" content="#272522">
+  <meta property="og:title" content="Hassan Murayr, full-stack developer">
+  <meta property="og:description" content="A portfolio you take apart. Four projects, one machine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://murayr.github.io/">
+  <meta property="og:image" content="https://murayr.github.io/assets/share.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="wordmark" href="#top" aria-label="Hassan Murayr, back to top">Hassan<span>&nbsp;Murayr</span></a>
+    <nav aria-label="Main">
+      <a href="#parts">Projects</a>
+      <a href="#record">Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="story">
+    <div class="stage">
+      <img class="stage__still" src="assets/machine.jpg" width="1440" height="900" alt="">
+      <canvas id="machine" role="img" aria-label="A chunky 1980s style portable computer that comes apart as you scroll. Drag to turn it."></canvas>
+    </div>
+
+    <main id="main">
+      <section class="part hero" id="top" data-state="hero">
+        <div class="copy">
+          <h1>I build software end to end, securely.</h1>
+          <p class="lead">Hassan Murayr is a full-stack developer in Saudi Arabia.</p>
+          <div class="actions">
+            <a class="btn" href="assets/Hassan-Murayr-Resume.pdf" download>Download résumé</a>
+            <a class="btn btn--quiet" href="mailto:hmurayr@hotmail.com">Email me</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" id="parts" data-state="parts">
+        <div class="copy">
+          <h2>Four projects and their maker, in parts</h2>
+          <svg class="leaders" aria-hidden="true"><path/><path/><path/><path/><path/><path/><circle r="5"/><circle r="5"/><circle r="5"/><circle r="5"/><circle r="5"/><circle r="5"/></svg>
+          <ol class="callouts">
+            <li data-part="lid"><a href="#wasl"><b>Screen</b> <span>Wasl Invitations</span></a></li>
+            <li data-part="deck"><a href="#tools"><b>Keyboard</b> <span>My tools</span></a></li>
+            <li data-part="cpu"><a href="#ecc"><b>Processor</b> <span>ECC Assistant</span></a></li>
+            <li data-part="radio"><a href="#takeflight"><b>Radio</b> <span>TakeFlight</span></a></li>
+            <li data-part="lock"><a href="#ctf"><b>Lock chip</b> <span>FBSU CTF platform</span></a></li>
+            <li data-part="memory"><a href="#story"><b>Memory</b> <span>My story</span></a></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="part" id="wasl" data-state="screen">
+        <div class="copy">
+          <h2>Wasl gets the guests to answer</h2>
+          <p class="lead">Hosts invite over WhatsApp, guests reply with one tap, and every answer lands in one list. I built all of it.</p>
+          <ul class="facts">
+            <li>Credits come back by themselves when an invitation fails to deliver</li>
+            <li>Guest data stays in Saudi Arabia and is deleted after 90 days</li>
+            <li>Door staff scan QR codes from a phone, no account needed</li>
+          </ul>
+          <a class="btn btn--quiet" href="https://waslinv.com">Visit waslinv.com</a>
+        </div>
+      </section>
+
+      <section class="part" id="ecc" data-state="cpu">
+        <div class="copy">
+          <h2>It cites the rule, or declines</h2>
+          <p class="lead">An Arabic and English assistant for Saudi Arabia’s Essential Cybersecurity Controls.</p>
+          <figure class="flip">
+            <p class="flip__pair"><bdo dir="ltr" lang="ar">١-٠١</bdo> <span>is really</span> <b>1-10</b></p>
+            <figcaption>The Arabic PDF stores its numbers backwards. My parser turns them around, and all 108 controls match in both languages.</figcaption>
+          </figure>
+          <p>On 58 held-out questions, every citation and every refusal was correct.</p>
+          <a class="btn btn--quiet" href="https://github.com/murayr/ecc-compliance">Read the code</a>
+        </div>
+      </section>
+
+      <section class="part" id="takeflight" data-state="radio">
+        <div class="copy">
+          <h2>TakeFlight puts live flights on a globe</h2>
+          <p class="lead">My UW-Madison capstone, built by six people in four sprints.</p>
+          <ul class="facts">
+            <li>React, Spring Boot and MySQL, fed by live AviationStack data</li>
+            <li>A six-stage GitLab pipeline and zero production incidents</li>
+            <li>I spent one sprint as Product Owner and another as Scrum Master</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="part" id="ctf" data-state="lock">
+        <div class="copy">
+          <h2>We taught a campus to hack</h2>
+          <p class="lead">About 200 FBSU students and faculty used the Capture The Flag platform I co-developed and assessed for vulnerabilities. I wrote forensics, cryptography and web challenges.</p>
+          <form class="puzzle" id="puzzle" novalidate>
+            <p>Here is a new one, made for this page:</p>
+            <code class="puzzle__cipher">a3FmbHt5Zmd6cF95dF9yZmlueHRzfQ==</code>
+            <label for="flag">Your flag</label>
+            <div class="puzzle__row">
+              <input id="flag" name="flag" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="flag{…}" aria-describedby="flag-help" required>
+              <button class="btn btn--quiet" type="submit">Check</button>
+            </div>
+            <p class="puzzle__help" id="flag-help" aria-live="polite"></p>
+            <details><summary>Give me a hint</summary><p>Two layers. The padding gives away the first. The second shifts by the age I learned English.</p></details>
+          </form>
+        </div>
+      </section>
+
+      <section class="part" id="tools" data-state="keys">
+        <div class="copy">
+          <h2>The tools under my fingers</h2>
+          <dl class="tools">
+            <div><dt>Languages</dt><dd>Java, Python, TypeScript, JavaScript, SQL, C++</dd></div>
+            <div><dt>Web</dt><dd>React, Next.js, Spring Boot, FastAPI</dd></div>
+            <div><dt>Shipping</dt><dd>Docker, GitLab CI/CD, GitHub Actions, Linux</dd></div>
+            <div><dt>AI</dt><dd>RAG, LLM APIs, Claude Code, Codex</dd></div>
+            <div><dt>Security</dt><dd>Penetration testing, vulnerability assessment</dd></div>
+          </dl>
+          <p class="typing">Press a key on your keyboard. This one follows.</p>
+        </div>
+      </section>
+
+      <section class="part" id="story" data-state="memory">
+        <div class="copy">
+          <h2>English at&nbsp;5, code at&nbsp;8, hacking at&nbsp;9</h2>
+          <p class="lead">I grew up in Tabuk with a computer always nearby.</p>
+          <p>A NEOM scholarship took me to Wisconsin in 2022. I finished my computer science degree in 2026 and came home. Away from the desk, I travel and maintain a healthy lifestyle.</p>
+        </div>
+      </section>
+
+      <section class="record" id="record">
+        <div class="record__in">
+          <h2>The same story on paper</h2>
+          <table>
+            <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td>May 2026</td><th scope="row">BSc Computer Science<span>University of Wisconsin-Madison</span></th><td>3.60 GPA, Dean’s List three times</td></tr>
+              <tr><td>2025 to 2026</td><th scope="row">CS Undergraduate Advisory Board<span>UW-Madison</span></th><td>Feedback that changed prerequisites for 500+ graduating students</td></tr>
+              <tr><td>Spring 2025</td><th scope="row">Computer science Peer Tutor<span>UW-Madison</span></th><td>10+ students in data structures, systems and algorithms</td></tr>
+              <tr><td>2021</td><th scope="row">NEOM Scholarship and Ambassador<span>Health, Well-being and Biotechnology</span></th><td>Academic Excellence Award, 2024</td></tr>
+            </tbody>
+          </table>
+          <a class="btn btn--board" href="assets/Hassan-Murayr-Resume.pdf" download>Download résumé</a>
+        </div>
+      </section>
+
+      <section class="part" id="contact" data-state="contact">
+        <div class="copy">
+          <h2>Back together and ready to work</h2>
+          <p class="lead">I’m looking for software engineering and cybersecurity roles.</p>
+          <a class="mail" href="mailto:hmurayr@hotmail.com">hmurayr@hotmail.com</a>
+          <ul class="elsewhere">
+            <li><a href="https://www.linkedin.com/in/murayr/">LinkedIn</a></li>
+            <li><a href="https://github.com/murayr">GitHub</a></li>
+            <li><a href="assets/Hassan-Murayr-Resume.pdf" download>Résumé (PDF)</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
