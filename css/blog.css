@@ -1,0 +1,79 @@
+/* Blog: a calm reading surface in the portfolio's graphite, bone and burgundy. No 3D here. */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --measure: 68ch; --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace; }
+
+html { scroll-padding-top: 88px; }
+body { background: var(--color-paper); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-signal); color: var(--color-signal-ink); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); max-width: var(--container); min-height: 72px; margin-inline: auto; padding-inline: var(--gutter); background: var(--color-paper); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.nav nav { display: flex; gap: var(--space-lg); }
+.nav .wordmark { font-family: var(--font-display); font-size: var(--text-md); }
+.nav nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.nav nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
+/* ---------- shared layout ---------- */
+.wrap { max-width: var(--measure); margin-inline: auto; padding: var(--space-3xl) var(--gutter) var(--space-4xl); }
+.wrap.wide { max-width: 52rem; }
+.lede { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); text-wrap: pretty; }
+
+/* ---------- blog index ---------- */
+.index-head { margin-bottom: var(--space-2xl); }
+.index-head h1 { font-size: var(--text-section); line-height: 1.05; letter-spacing: -0.01em; color: var(--color-signal); }
+.index-head p { margin-top: var(--space-md); }
+.posts { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-rule); }
+.posts li { border-top: 1px solid var(--color-rule); }
+.posts a { display: grid; gap: var(--space-2xs); padding-block: var(--space-xl); text-decoration: none; }
+.posts a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.posts h2 { font-size: var(--text-title); line-height: 1.15; color: var(--color-signal); }
+.posts time { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.posts p { color: var(--color-ink); text-wrap: pretty; }
+
+/* ---------- a post ---------- */
+.post-head { margin-bottom: var(--space-2xl); }
+.post-head h1 { font-size: clamp(2.125rem, 2.2vw + 1.4rem, 3rem); line-height: 1.06; letter-spacing: -0.015em; color: var(--color-signal); }
+.post-meta { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.post-meta time { font-variant-numeric: tabular-nums; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); padding: 0; list-style: none; }
+.tags li { padding: var(--space-3xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-sm); color: var(--color-ink); }
+
+.prose { display: grid; gap: var(--space-lg); }
+.prose > * { max-width: var(--measure); }
+.prose h2 { margin-top: var(--space-xl); font-size: var(--text-title); line-height: 1.2; color: var(--color-signal); }
+.prose h3 { margin-top: var(--space-md); font-size: var(--text-lead); font-family: var(--font-body); font-weight: 600; color: var(--color-ink); }
+.prose p { line-height: 1.68; text-wrap: pretty; }
+.prose a { text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--space-xs); }
+.prose li { line-height: 1.6; text-wrap: pretty; }
+.prose strong { font-weight: 600; color: var(--color-signal); }
+
+/* inline code and command blocks */
+.prose code { font-family: var(--font-mono); font-size: 0.92em; background: var(--color-paper-2); padding: 0.1em 0.38em; border-radius: 4px; overflow-wrap: anywhere; }
+.prose pre { max-width: 100%; margin: 0; padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); overflow-x: auto; }
+.prose pre code { background: none; padding: 0; font-size: 0.9rem; line-height: 1.6; white-space: pre; }
+.prose pre .c { color: var(--color-accent); }
+
+/* a callout: context the reader needs, set apart */
+.note { max-width: var(--measure); padding: var(--space-md) var(--space-lg); border-left: 3px solid var(--color-accent); background: var(--color-paper-2); border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+.note p { margin: 0; line-height: 1.6; }
+.note strong { color: var(--color-signal); }
+
+/* figures */
+.prose figure { max-width: 100%; margin: var(--space-md) 0; display: grid; gap: var(--space-sm); }
+.prose figure img { width: 100%; border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.prose figcaption { font-size: var(--text-sm); color: var(--color-muted); text-wrap: pretty; }
+
+.post-foot { max-width: var(--measure); margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-md); }
+.post-foot a { text-underline-offset: 0.16em; }
+
+@media (max-width: 40rem) {
+  .nav, .nav .wordmark { font-size: 0.875rem; }
+  .nav nav { gap: var(--space-md); }
+  .wrap { padding-top: var(--space-2xl); }
+}
